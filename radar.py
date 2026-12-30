@@ -188,7 +188,7 @@ def send(msgs):
         if not WEBHOOK:
             print(text, end="\n\n")
             continue
-        body = json.dumps({"content": text[:1990]}).encode()
+        body = json.dumps({"content": text[:1990], "username": "Radar Polymarket"}).encode()
         req = urllib.request.Request(WEBHOOK, data=body, method="POST",
                                      headers={"Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
         try:
