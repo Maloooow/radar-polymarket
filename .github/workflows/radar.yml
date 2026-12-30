@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/5 * * * *"   # toutes les 5 minutes (GitHub peut prendre du retard)
   workflow_dispatch:         # bouton « Run workflow » pour lancer à la main
+  push:
+    branches: [main]
+    paths: ["radar.py", ".github/workflows/radar.yml"]   # relance tout de suite après une modification du bot
 
 permissions:
   contents: write
