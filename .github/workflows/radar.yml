@@ -34,6 +34,16 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
+      - name: Enregistrer l'historique des paris suspects
+        run: |
+          if [ -n "$(git status --porcelain alertes.json)" ]; then
+            git config user.name "radar-bot"
+            git config user.email "radar-bot@users.noreply.github.com"
+            git add alertes.json
+            git commit -q -m "Historique des paris suspects"
+            git pull -q --rebase origin main && git push -q origin HEAD:main
+          fi
+
       - name: Garder l'état pour le prochain passage
         if: always()
         uses: actions/cache/save@v6

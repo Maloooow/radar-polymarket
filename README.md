@@ -4,13 +4,19 @@ Bot en lecture seule qui surveille les paris publics de Polymarket et envoie une
 
 ## Ce qu'il signale
 
-Un pari est signalé quand toutes ces conditions sont réunies :
+Un pari est **suspect** quand toutes ces conditions sont réunies :
 
-- achat d'au moins 500 $ sur une issue cotée à 20 % ou moins ;
+- achat d'au moins 100 $ sur une issue cotée à 20 % ou moins ;
 - marché politique ou géopolitique (sport et crypto exclus) ;
 - compte créé moins de 7 jours avant le pari, avec 10 paris au plus.
 
-Une alerte renforcée part quand 3 comptes neufs ou plus misent sur la même issue en moins de 24 h.
+Alertes envoyées sur Discord :
+
+- **Pari suspect** d'au moins 500 $, avec une note sur 10 : âge du compte (3 points), mise (3), cote (2), nombre de paris du compte (2).
+- **Groupe** : 3 comptes suspects à 500 $ ou plus, ou 5 comptes suspects à 100 $ ou plus, sur la même issue en moins de 24 h.
+- **Résultat** : quand un marché se termine, le bot dit combien de comptes suspects avaient raison, et tient un bilan.
+
+Tous les paris suspects et leurs résultats sont gardés dans `alertes.json`.
 
 Une alerte n'est pas une preuve de délit d'initié.
 
@@ -22,7 +28,7 @@ Le lien du webhook Discord est dans le secret `DISCORD_WEBHOOK_URL` (Settings > 
 
 ## Réglages
 
-Les seuils se changent avec des variables d'environnement dans `.github/workflows/radar.yml` : `MIN_USD`, `MAX_PRICE`, `MAX_AGE_DAYS`, `MAX_TRADES`, `CLUSTER_MIN`.
+Les seuils se changent avec des variables d'environnement dans `.github/workflows/radar.yml` : `MIN_USD`, `SMALL_USD`, `MAX_PRICE`, `MAX_AGE_DAYS`, `MAX_TRADES`, `CLUSTER_MIN`, `SMALL_CLUSTER_MIN`.
 
 ## Données
 
