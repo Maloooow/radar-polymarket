@@ -52,6 +52,18 @@ EXCLUDE_TAGS = {"sports", "crypto", "crypto-prices", "esports"}
 
 UA = {"User-Agent": "radar-polymarket/1.0", "Accept": "application/json"}
 
+# Liens entre comptes : on remonte l'argent des comptes suspects sur Polygon.
+RPC = os.getenv("POLYGON_RPC", "https://polygon-bor-rpc.publicnode.com")
+TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+COLLATERAL = [  # jeton de mise de Polymarket, USDC.e, USDC
+    "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb",
+    "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+    "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+]
+ZERO = "0x" + "0" * 40
+HUB_NONCE = 1000        # au-delà : plateforme d'échange, pont ou relais, pas une personne
+MAX_LOOKUPS = 15        # recherches de source par passage
+
 
 def get(url, params=None, tries=4):
     if params:
@@ -120,6 +132,116 @@ def wallet_info(wallet, cache):
             d = {}
         cache[wallet] = {"join": d.get("join_date"), "trades": d.get("trades")}
     return cache[wallet]
+
+
+def rpc(method, params):
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json", **UA})
+    for attempt in range(5):
+        time.sleep(0.5)  # nœud public gratuit : rester poli
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            # le nœud répond 403 ou 429 par moments quand on va trop vite
+            if e.code not in (403, 429) and e.code < 500 or attempt == 4:
+                raise
+            time.sleep(3 * (attempt + 1))
+    if "error" in d:
+        raise RuntimeError(d["error"])
+    return d["result"]
+
+
+class Chain:
+    """Convertit une date en numéro de bloc Polygon (estimation)."""
+    def __init__(self):
+        self.latest = int(rpc("eth_blockNumber", []), 16)
+        self.t_latest = int(rpc("eth_getBlockByNumber", [hex(self.latest), False])["timestamp"], 16)
+        old = rpc("eth_getBlockByNumber", [hex(self.latest - 200000), False])
+        self.block_time = (self.t_latest - int(old["timestamp"], 16)) / 200000
+
+    def block_at(self, ts):
+        return max(0, min(self.latest, int(self.latest - (self.t_latest - ts) / self.block_time)))
+
+
+def first_incoming(addr, lo, hi, chunks=5):
+    """Premier transfert de jeton de mise reçu par `addr` entre les blocs lo et hi."""
+    topic = "0x" + "0" * 24 + addr[2:].lower()
+    for _ in range(chunks):
+        if lo > hi:
+            break
+        end = min(lo + 9999, hi)  # le nœud public limite à 10 000 blocs par requête
+        logs = rpc("eth_getLogs", [{"fromBlock": hex(lo), "toBlock": hex(end),
+                                    "address": COLLATERAL, "topics": [TRANSFER, None, topic]}])
+        if logs:
+            return logs[0]
+        lo = end + 1
+    return None
+
+
+def tx_source(tx_hash, exclude):
+    """Premier expéditeur de jetons dans une transaction, hors adresses exclues."""
+    for x in rpc("eth_getTransactionReceipt", [tx_hash])["logs"]:
+        if x["topics"] and x["topics"][0] == TRANSFER and len(x["topics"]) == 3:
+            src = "0x" + x["topics"][1][-40:]
+            if src not in exclude:
+                return src
+    return None
+
+
+def funding_source(wallet, join, first_ts, chain):
+    """Renvoie (adresse, "perso" | "plateforme") de l'argent d'un compte, ou (None, None)."""
+    wallet = wallet.lower()
+    log = first_incoming(wallet, chain.block_at(join - 3600), chain.block_at(first_ts + 120))
+    if not log:
+        return None, None
+    src = tx_source(log["transactionHash"], {ZERO, wallet})
+    if not src:
+        return None, None
+    code = rpc("eth_getCode", [src, "latest"])
+    nonce = int(rpc("eth_getTransactionCount", [src, "latest"]), 16)
+    if code != "0x" and nonce <= 5:
+        # Adresse de dépôt propre au compte : on remonte d'un cran.
+        block = int(log["blockNumber"], 16)
+        log2 = first_incoming(src, block - 30000, block, chunks=4)
+        src2 = tx_source(log2["transactionHash"], {ZERO, src}) if log2 else None
+        if not src2:
+            return None, None
+        src = src2
+        code = rpc("eth_getCode", [src, "latest"])
+        nonce = int(rpc("eth_getTransactionCount", [src, "latest"]), 16)
+    personal = code == "0x" and nonce <= HUB_NONCE
+    return src, ("perso" if personal else "plateforme")
+
+
+def link_messages(history, chain):
+    """Cherche la source de l'argent des nouveaux comptes suspects et signale les sources communes."""
+    entries = history.get("en_cours", []) + history.get("termines", [])
+    msgs, done = [], 0
+    for h in history.get("en_cours", []):
+        if "source" in h or done >= MAX_LOOKUPS:
+            continue
+        done += 1
+        try:
+            st = get(f"{DATA}/user-stats", {"user": h["compte"]}).get("data") or {}
+            src, kind = funding_source(h["compte"], st.get("join_date") or h["date"], h["date"], chain)
+        except Exception as e:  # nœud saturé ou compte illisible : on réessaiera
+            print(f"source de {h['compte']} : {e}")
+            continue
+        h["source"], h["type_source"] = src, kind
+        if kind != "perso":
+            continue
+        others = {e["compte"] for e in entries
+                  if e.get("source") == src and e["compte"] != h["compte"]}
+        if others:
+            msgs.append(
+                f"🔗 **Lien entre comptes** : {len(others) + 1} comptes suspects ont reçu leur argent "
+                f"du même portefeuille.\n"
+                f"Dernier en date : mise de {h['mise']:,.0f} $ sur « {h['issue']} », {h['titre']}\n"
+                f"Source : https://polygonscan.com/address/{src}"
+            )
+    return msgs
 
 
 def note(age, usd, price, trades):
@@ -304,6 +426,11 @@ def main():
     since = state.get("last_ts", now - FIRST_LOOKBACK) - OVERLAP
     trades = fetch_trades(since)
     msgs = scan(trades, state, history, now)
+    if any("source" not in h for h in history.get("en_cours", [])):
+        try:
+            msgs += link_messages(history, Chain())
+        except Exception as e:  # les liens ne doivent pas bloquer les alertes
+            print(f"liens entre comptes : {e}")
     if now - state.get("results_ts", 0) >= RESULTS_EVERY:
         state["results_ts"] = now
         try:

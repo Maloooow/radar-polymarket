@@ -16,7 +16,9 @@ Alertes envoyées sur Discord :
 - **Groupe** : 3 comptes suspects à 500 $ ou plus, ou 5 comptes suspects à 100 $ ou plus, sur la même issue en moins de 24 h.
 - **Résultat** : quand un marché se termine, le bot dit combien de comptes suspects avaient raison, et tient un bilan.
 
-Tous les paris suspects et leurs résultats sont gardés dans `alertes.json`.
+- **Lien entre comptes** : quand deux comptes suspects ou plus ont reçu leur argent du même portefeuille personnel. Le bot remonte l'argent sur Polygon (nœud public gratuit `polygon-bor-rpc.publicnode.com`). Les plateformes d'échange, ponts et relais (plus de 1 000 transactions) sont ignorés, car ils financent des milliers de comptes sans rapport.
+
+Tous les paris suspects, leurs résultats et la source de leur argent sont gardés dans `alertes.json`.
 
 Une alerte n'est pas une preuve de délit d'initié.
 
