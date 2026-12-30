@@ -204,11 +204,14 @@ def main():
             state = json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         state = {}
-    first_run = "last_ts" not in state
     now = int(time.time())
     since = state.get("last_ts", now - FIRST_LOOKBACK) - OVERLAP
     trades = fetch_trades(since)
     msgs = scan(trades, state, now)
+    if WEBHOOK and not state.get("hello"):
+        # Premier passage avec Discord branché : message de confirmation.
+        msgs.insert(0, "✅ Radar Polymarket branché. Les paris suspects arriveront ici.")
+        state["hello"] = True
     if trades:
         state["last_ts"] = max(state.get("last_ts", 0), max(t["timestamp"] for t in trades))
     else:
@@ -216,8 +219,6 @@ def main():
     with open(STATE_FILE, "w") as f:
         json.dump(state, f)
     print(f"{len(trades)} paris lus, {len(msgs)} alerte(s)")
-    if first_run:
-        msgs.insert(0, "✅ Radar Polymarket branché. Les paris suspects arriveront ici.")
     send(msgs)
 
 
