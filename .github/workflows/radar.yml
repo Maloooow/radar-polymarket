@@ -1,0 +1,51 @@
+name: radar
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # toutes les 5 minutes (GitHub peut prendre du retard)
+  workflow_dispatch:         # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Reprendre l'état du passage précédent
+        uses: actions/cache/restore@v6
+        with:
+          path: state.json
+          key: radar-state-${{ github.run_id }}
+          restore-keys: radar-state-
+
+      - name: Scanner Polymarket
+        run: python3 radar.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Garder l'état pour le prochain passage
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: state.json
+          key: radar-state-${{ github.run_id }}
+
+      # GitHub coupe les tâches planifiées d'un dépôt public après 60 jours sans activité.
+      - name: Garder le dépôt actif
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            date -u +%F > .keepalive
+            git config user.name "radar-bot"
+            git config user.email "radar-bot@users.noreply.github.com"
+            git add .keepalive
+            git commit -m "Garder le dépôt actif"
+            git push
+          fi
