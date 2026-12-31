@@ -23,6 +23,54 @@
    "date": 1798679949,
    "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
    "type_source": "plateforme"
+  },
+  {
+   "marche": "0x7dd5070517803451f0b930367b7d4fdde8ebba0a1edae4bb178628360a7d4b0d",
+   "titre": "Will Xi Jinping be the next General Secretary of the Chinese Communist Party?",
+   "issue": "No",
+   "compte": "0xc69c8c34b8c3f9d51df218c3946d1543493a3c87",
+   "mise": 244.89,
+   "cote": 0.1464,
+   "note": 2,
+   "date": 1798690078,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0xe6d5e5da83874cd82c9b651a8a5d4fc541a800a295fb62e85124b4f5a04a4b7d",
+   "titre": "Will China invade Taiwan by December 31, 2027?",
+   "issue": "Yes",
+   "compte": "0xad538ce2a4e8f31e80b79b50e9ec66750bc5605c",
+   "mise": 947.22,
+   "cote": 0.11,
+   "note": 7,
+   "date": 1798690492,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
+   "titre": "Israel x Iran ceasefire continues through January 1, 2027?",
+   "issue": "No",
+   "compte": "0xdb856e8e4a5703aa1a9275e670f4a14ed94f7e06",
+   "mise": 120.0,
+   "cote": 0.12,
+   "note": 3,
+   "date": 1798694278,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b",
+   "titre": "Will François Hollande win the 2027 French presidential election?",
+   "issue": "Yes",
+   "compte": "0xe38e23bdfc5e379f3edaf82615f374452a99578b",
+   "mise": 686.0,
+   "cote": 0.0678,
+   "note": 5,
+   "date": 1798703431,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
   }
  ],
  "bilan": {
