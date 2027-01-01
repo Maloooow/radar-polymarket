@@ -371,6 +371,42 @@
    "date": 1798754280,
    "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
    "type_source": "plateforme"
+  },
+  {
+   "marche": "0x4780145bd8b579906f94c4e06cc40229bfdfb20761b332d32602b9bf018f18ff",
+   "titre": "Miguel Díaz-Canel out as leader of Cuba by January 31, 2027?",
+   "issue": "Yes",
+   "compte": "0x36c80ef8133ea464e683c8cadab8350f70a3208f",
+   "mise": 494.14,
+   "cote": 0.1187,
+   "note": 5,
+   "date": 1798784059,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x016ee93afa0364f42ef081c6bc0a7c3a9a000000000000000000000000000000",
+   "titre": "Israel x Iran ceasefire continues through January 2, 2027?",
+   "issue": "No",
+   "compte": "0x7200c40fd9778607ebfc74472946f531d4323b48",
+   "mise": 100.0,
+   "cote": 0.1,
+   "note": 5,
+   "date": 1798790042,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x016ee93afa0364f42ef081c6bc0a7c3a9a000000000000000000000000000000",
+   "titre": "Israel x Iran ceasefire continues through January 2, 2027?",
+   "issue": "No",
+   "compte": "0xc9d6838a44ad00e80206beb64386657ab5e13058",
+   "mise": 100.0,
+   "cote": 0.1,
+   "note": 5,
+   "date": 1798790306,
+   "source": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+   "type_source": "plateforme"
   }
  ],
  "bilan": {
