@@ -956,7 +956,9 @@
    "mise": 435.0,
    "cote": 0.1479,
    "note": 5,
-   "date": 1798843154
+   "date": 1798843154,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -966,7 +968,9 @@
    "mise": 159.0,
    "cote": 0.1085,
    "note": 6,
-   "date": 1798843343
+   "date": 1798843343,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -976,7 +980,9 @@
    "mise": 133.74,
    "cote": 0.06,
    "note": 3,
-   "date": 1798843748
+   "date": 1798843748,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -986,7 +992,9 @@
    "mise": 147.94,
    "cote": 0.091,
    "note": 6,
-   "date": 1798844003
+   "date": 1798844003,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x0172ea9c9976bfcf447dc97f9cb070e808000000000000000000000000000000",
@@ -996,7 +1004,9 @@
    "mise": 100.0,
    "cote": 0.0157,
    "note": 4,
-   "date": 1798844125
+   "date": 1798844125,
+   "source": "0x9bd1805fb4e14c34d942298185ac89307b4f82fe",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -1006,7 +1016,9 @@
    "mise": 174.89,
    "cote": 0.075,
    "note": 3,
-   "date": 1798845778
+   "date": 1798845778,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -1016,17 +1028,9 @@
    "mise": 100.0,
    "cote": 0.0863,
    "note": 4,
-   "date": 1798846256
-  },
-  {
-   "marche": "0x008f03487bb3edef1bc400eec1f3bd5da6e9c392c6f3ca92880b285866534ddc",
-   "titre": "Israeli airspace closed by January 15, 2027?",
-   "issue": "No",
-   "compte": "0xe0f507d687e36f5f89eb62a9a097dbdb49451dd3",
-   "mise": 445.37,
-   "cote": 0.0871,
-   "note": 4,
-   "date": 1798846754
+   "date": 1798846256,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x2babfad04bfc361eb85f62620b5cab6ffc8a0164e5a2b1ded9338d2ad156460f",
@@ -1036,7 +1040,9 @@
    "mise": 110.0,
    "cote": 0.002,
    "note": 6,
-   "date": 1798847581
+   "date": 1798847581,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x019901007bdd54f855a6c3e112ab868d13000000000000000000000000000000",
@@ -1046,7 +1052,9 @@
    "mise": 130.0,
    "cote": 0.0796,
    "note": 5,
-   "date": 1798850299
+   "date": 1798850299,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
   },
   {
    "marche": "0x01098a555d671a6d3b4f9a0f9f7fb539e0000000000000000000000000000000",
@@ -1056,12 +1064,137 @@
    "mise": 100.0,
    "cote": 0.045,
    "note": 5,
-   "date": 1798851298
+   "date": 1798851298,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x99b5f98a293148518584f4b4d7970301204b9aef256ff915d32ccb3df48c8893",
+   "titre": "Next Israeli election called by March 31, 2027?",
+   "issue": "Yes",
+   "compte": "0x1e032cc1d784c831906ca5490dbe4a360e0e022c",
+   "mise": 400.0,
+   "cote": 0.1267,
+   "note": 5,
+   "date": 1798859180,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x016cfa38f0a9152b8478683238474d2b13000000000000000000000000000000",
+   "titre": "US x Cuba effective ceasefire continues through January 5, 2027?",
+   "issue": "No",
+   "compte": "0x7b29bee5ef763d23082759c71a586126662fa671",
+   "mise": 100.0,
+   "cote": 0.194,
+   "note": 4,
+   "date": 1798861973,
+   "source": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x58ff9d9733f5544db3986c4061e9c815dcb362cec3a42f6d1d7eba7660331bf1",
+   "titre": "Will Iraq join the Mecca Agreement by December 31, 2027?",
+   "issue": "No",
+   "compte": "0x07bd52042cce692d39dda1870fd48fe1ea61d336",
+   "mise": 13069.98,
+   "cote": 0.118,
+   "note": 6,
+   "date": 1798862863,
+   "source": "0x0e8b384703bce3023ce86d0fe9669e3dc7f2782e",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x25d19446f2dfa98f3009aa97b8b3f8afe4672b0afea25aabfa12c0f8337d642e",
+   "titre": "Will Lebanon join the Mecca Agreement by December 31, 2027?",
+   "issue": "No",
+   "compte": "0x07bd52042cce692d39dda1870fd48fe1ea61d336",
+   "mise": 11502.88,
+   "cote": 0.1198,
+   "note": 6,
+   "date": 1798863346,
+   "source": "0x0e8b384703bce3023ce86d0fe9669e3dc7f2782e",
+   "type_source": "plateforme"
+  },
+  {
+   "marche": "0x420dfb0ec5594b60df38412c41732577ca2e993cd3e940c072daec6cdcbbfa51",
+   "titre": "Will Oman join the Mecca Agreement by December 31, 2027?",
+   "issue": "No",
+   "compte": "0x07bd52042cce692d39dda1870fd48fe1ea61d336",
+   "mise": 6536.19,
+   "cote": 0.118,
+   "note": 6,
+   "date": 1798863629
+  },
+  {
+   "marche": "0x01484c958580681744b296157303531884000000000000000000000000000000",
+   "titre": "Will Hillary Clinton Testify to Congress about Epstein?",
+   "issue": "No",
+   "compte": "0x07bd52042cce692d39dda1870fd48fe1ea61d336",
+   "mise": 14898.3,
+   "cote": 0.1598,
+   "note": 5,
+   "date": 1798868230
+  },
+  {
+   "marche": "0x1fa24fd286372c6889fe66b5f341c817c5bbca15ee59c01f6940bd9874e6c532",
+   "titre": "Cuban regime falls by January 31, 2027?",
+   "issue": "Yes",
+   "compte": "0x8daeece8b6272af6b1e5b9c6b173da2a0b6d288d",
+   "mise": 103.61,
+   "cote": 0.0279,
+   "note": 7,
+   "date": 1798876940
+  },
+  {
+   "marche": "0x1fa24fd286372c6889fe66b5f341c817c5bbca15ee59c01f6940bd9874e6c532",
+   "titre": "Cuban regime falls by January 31, 2027?",
+   "issue": "Yes",
+   "compte": "0xaa391627687a24e1b6ac1057ad9537ed8640f988",
+   "mise": 100.0,
+   "cote": 0.0288,
+   "note": 5,
+   "date": 1798877636
+  },
+  {
+   "marche": "0x062b46fc4c23917a291c6150213550bd432e5c70e707ef795a548df1da9d1dcd",
+   "titre": "Will the Iranian regime fall by March 31, 2027?",
+   "issue": "Yes",
+   "compte": "0xca173b78185eb8ee18a9e7122b5a8c3eab12090c",
+   "mise": 4200.0,
+   "cote": 0.0818,
+   "note": 6,
+   "date": 1798882988
+  },
+  {
+   "marche": "0xe802435286a79c0086810443a824d596619a6f34f901c112f0b70e4e140d6165",
+   "titre": "Iran leadership change by June 30, 2027?",
+   "issue": "No",
+   "compte": "0xc75fc2cf0ff66e5a8a907124a2411eaeb12c7a8d",
+   "mise": 320.0,
+   "cote": 0.16,
+   "note": 1,
+   "date": 1798883561
   }
  ],
  "bilan": {
   "gagnants": 0,
-  "perdants": 0
+  "perdants": 1
  },
- "termines": []
+ "termines": [
+  {
+   "marche": "0x008f03487bb3edef1bc400eec1f3bd5da6e9c392c6f3ca92880b285866534ddc",
+   "titre": "Israeli airspace closed by January 15, 2027?",
+   "issue": "No",
+   "compte": "0xe0f507d687e36f5f89eb62a9a097dbdb49451dd3",
+   "mise": 445.37,
+   "cote": 0.0871,
+   "note": 4,
+   "date": 1798846754,
+   "source": "0x0ada3111b866ff1ad0477f0c5d2e8ed35a36eb5b",
+   "type_source": "plateforme",
+   "gagnant": "Yes",
+   "juste": false
+  }
+ ]
 }
